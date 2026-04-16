@@ -1,0 +1,30 @@
+modules:
+  jira:workflowValidator:
+    - key: parent-condition-example-workflow-validator
+      function: main
+      name: Parent Validator
+      description: Check if children of the issue are set to a done status category
+      create:
+        resource: validator-create
+      edit:
+        resource: validator-edit
+      view:
+        resource: validator-view
+  function:
+    - key: main
+      handler: index.run
+resources:
+  - key: validator-create
+    path: static/create/build
+  - key: validator-edit
+    path: static/edit/build
+  - key: validator-view
+    path: static/view/build
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/38130661-043f-4d68-af46-1a9edaa63064
+permissions:
+  scopes:
+    - manage:jira-configuration
+    - read:jira-work

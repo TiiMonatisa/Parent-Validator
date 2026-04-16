@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Validator Configuration</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        color: #172b4d;
+        background: #f7f8f9;
+      }
+
+      main {
+        display: grid;
+        gap: 12px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 10px 12px;
+        border: 1px solid #8590a2;
+        border-radius: 6px;
+        box-sizing: border-box;
+        resize: vertical;
+        font: 14px/1.5 Consolas, "Courier New", monospace;
+        color: inherit;
+        background: #ffffff;
+      }
+
+      .hint {
+        font-size: 12px;
+        color: #44546f;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>JQL Query</h1>
+      <p>Saved workflow validator query.</p>
+      <textarea data-jql-input aria-label="JQL Query"></textarea>
+      <p class="hint">If no custom value is saved, the validator uses <code>parent = ${issue.key} and statusCategory != Done</code>.</p>
+    </main>
+    <script src="./index.js"></script>
+  </body>
+</html>
